@@ -1,0 +1,167 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="hi">
+<head><link rel="icon" href="favicon.png"type="image/png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF टूर्नामेंट ऐप</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background-color: #0d0f12; color: #ffffff; text-align: center; margin: 0; padding: 20px; }
+        .app-container { max-width: 500px; margin: auto; background: #161a22; border-radius: 15px; padding: 20px; box-shadow: 0px 5px 15px rgba(0,0,0,0.5); }
+        h1 { color: #ff5722; font-size: 28px; margin-bottom: 5px; letter-spacing: 1px; }
+        .subtitle { color: #8a99ad; font-size: 14px; margin-bottom: 25px; }
+        
+        .match-card { background: #202632; border-radius: 12px; padding: 20px; text-align: left; border-left: 5px solid #ff5722; margin-bottom: 20px; position: relative; }
+        .match-title { font-size: 18px; font-weight: bold; margin: 0 0 10px 0; color: #fff; }
+        .match-details { font-size: 14px; color: #b4c2d3; margin: 5px 0; }
+        
+        .timer-box { background: rgba(255, 87, 34, 0.1); color: #ff5722; padding: 8px; border-radius: 6px; font-weight: bold; font-size: 14px; text-align: center; margin: 10px 0; border: 1px solid rgba(255, 87, 34, 0.2); }
+        
+        .prize-pool { background: #11151d; padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 13px; }
+        .prize-row { display: flex; justify-content: space-between; color: #b4c2d3; margin: 3px 0; }
+        .prize-row b { color: #ff9800; }
+
+        .seat-bar-container { background: #11151d; border-radius: 10px; height: 8px; width: 100%; margin: 15px 0 5px 0; overflow: hidden; }
+        .seat-bar-fill { background: linear-gradient(90deg, #ff5722, #ff9800); height: 100%; width: 70%; border-radius: 10px; }
+        .seat-text { font-size: 12px; color: #ff9800; display: flex; justify-content: space-between; margin-bottom: 15px; }
+
+        .join-btn { width: 100%; background: #ff5722; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 8px; cursor: pointer; transition: 0.3s; text-transform: uppercase; }
+        .join-btn:hover { background: #e64a19; }
+        
+        .rules-btn { background: none; border: 1px solid #39455d; color: #8a99ad; padding: 5px 10px; font-size: 12px; border-radius: 5px; cursor: pointer; float: right; margin-top: -5px; }
+        .rules-btn:hover { color: #fff; border-color: #ff5722; }
+
+        .whatsapp-btn { display: flex; align-items: center; justify-content: center; background: #25d366; color: white; text-decoration: none; padding: 12px; font-size: 15px; font-weight: bold; border-radius: 8px; margin-top: 15px; }
+        
+        /* विज्ञापन बॉक्स स्टाइल */
+        .ad-image-box { width: 100%; overflow: hidden; margin: 20px 0; border-radius: 10px; box-shadow: 0px 4px 10px rgba(0,0,0,0.3); background: #1b202b; }
+        .ad-image-box img { width: 100%; height: auto; display: block; transition: 0.3s; border-radius: 10px; }
+        .ad-image-box img:hover { transform: scale(1.02); }
+
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 1000; }
+        .modal-box { background: #1f2633; padding: 25px; border-radius: 16px; max-width: 320px; width: 90%; text-align: center; border: 2px solid #ff5722; }
+        .modal-title { font-size: 20px; font-weight: bold; color: #ff5722; margin-bottom: 15px; }
+        .modal-input { width: 90%; padding: 12px; background: #11151d; border: 1px solid #39455d; border-radius: 8px; color: white; font-size: 16px; text-align: center; margin-bottom: 15px; }
+        .modal-error { color: #ff4444; font-size: 13px; margin-top: -10px; margin-bottom: 15px; display: none; }
+        .modal-btn-group { display: flex; gap: 10px; }
+        .modal-btn { flex: 1; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+        .rules-text { text-align: left; color: #b4c2d3; font-size: 14px; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <h1>FF TOURNAMENT</h1>
+        <div class="subtitle">मैच खेलो, इनाम जीतो</div>
+
+        <div class="ad-image-box">
+            <a href="https://wa.me/919727606676" target="_blank">
+                <img src="https://i.ibb.co/spm78dLH/image.jpg" alt="Tournament Banner">
+            </a>
+        </div>
+
+        <div class="match-card">
+            <button class="rules-btn" onclick="openRulesModal()">📜 नियम देखें</button>
+            <div class="match-title">🏆 डेली क्लैश स्क्वाड (इनाम: ₹100)</div>
+            
+            <div class="timer-box" id="countdownTimer">⏳ मैच एंट्री चालू है...</div>
+
+            <div class="match-details">⏰ <b>समय:</b> आज रात 8:00 बजे</div>
+            <div class="match-details">🗺️ <b>मैप:</b> बर्मुडा (Solo)</div>
+            <div class="match-details">💵 <b>एंट्री फीस:</b> बिल्कुल फ्री</div>
+            
+            <div class="prize-pool">
+                <div class="prize-row"><span>🥇 रैंक 1 (Booyah):</span> <b>₹50</b></div>
+                <div class="prize-row"><span>🥈 रैंक 2:</span> <b>₹30</b></div>
+                <div class="prize-row"><span>🥉 रैंक 3:</span> <b>₹20</b></div>
+            </div>
+
+            <div class="seat-bar-container">
+                <div class="seat-bar-fill"></div>
+            </div>
+            <div class="seat-text">
+                <span>👤 35/50 प्लेयर्स जॉइन</span>
+                <span>केवल 15 सीट्स बाकी!</span>
+            </div>
+
+            <button class="join-btn" onclick="openUidModal()">मैच जॉइन करें</button>
+        </div>
+
+        <a href="https://wa.me/919727606676" target="_blank" class="whatsapp-btn">
+            💬 व्हाट्सएप पर संपर्क करें (सपोर्ट)
+        </a>
+
+        <div class="ad-image-box">
+            <a href="https://wa.me/919727606676" target="_blank">
+                <img src="https://i.ibb.co/spm78dLH/image.jpg" alt="Tournament Banner">
+            </a>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="uidModal">
+        <div class="modal-box">
+            <div class="modal-title">🎮 प्लेयर UID दर्ज करें</div>
+            <input type="number" class="modal-input" id="uidInput" placeholder="उदा: 12345678" oninput="hideError()">
+            <div class="modal-error" id="modalError">❌ कृपया सही UID नंबर डालें!</div>
+            <div class="modal-btn-group">
+                <button class="modal-btn" style="background:#39455d; color:#fff;" onclick="closeModal('uidModal')">बंद करें</button>
+                <button class="modal-btn" style="background:#ff5722; color:#fff;" onclick="submitUid()">रजिस्टर</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="rulesModal">
+        <div class="modal-box">
+            <div class="modal-title">📜 मैच के नियम</div>
+            <div class="rules-text">
+                1. किसी भी प्रकार के हैक्स या ग्लिच का उपयोग सख्त मना है।<br>
+                2. टीम-अप करने वाले खिलाड़ियों को तुरंत बाहर कर दिया जाएगा।<br>
+                3. रूम आईडी और पासवर्ड मैच शुरू होने से 15 मिनट पहले इसी पेज पर मिल जाएगा।<br>
+                4. विजेता की पुरस्कार राशि सीधे उनके व्हाट्सएप पर संपर्क करके भेज दी जाएगी।
+            </div>
+            <br>
+            <button class="join-btn" onclick="closeModal('rulesModal')">समझ गया</button>
+        </div>
+    </div>
+
+    <script>
+        function openUidModal() { document.getElementById('uidModal').style.display = 'flex'; }
+        function openRulesModal() { document.getElementById('rulesModal').style.display = 'flex'; }
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+        function hideError() { document.getElementById('modalError').style.display = 'none'; }
+
+        function submitUid() {
+            let uid = document.getElementById('uidInput').value.trim();
+            if (uid === "" || isNaN(uid) || uid.length < 5) {
+                document.getElementById('modalError').style.display = 'block';
+            } else {
+                closeModal('uidModal');
+                alert("🎉 रजिस्टर सफल! आपकी ID: " + uid + " सेव हो गई है।\n\nमैच से 15 मिनट पहले रूम आईडी पासवर्ड यहाँ अपडेट कर दिया जाएगा।");
+            }
+        }
+
+        // लाइव टाइमर स्क्रिप्ट
+        function updateTimer() {
+            const now = new Date();
+            const matchTime = new Date();
+            matchTime.setHours(20, 0, 0, 0);
+
+            let diff = matchTime - now;
+            if (diff < 0) {
+                document.getElementById("countdownTimer").innerHTML = "❌ मैच एंट्री बंद हो चुकी है!";
+                return;
+            }
+
+            const hrs = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("countdownTimer").innerHTML = `⏳ मैच शुरू होने में: ${hrs}घंटे ${mins}मिनट ${secs}सेकंड बाकी`;
+        }
+        setInterval(updateTimer, 1000);
+    </script>
+</body>
+</html>
